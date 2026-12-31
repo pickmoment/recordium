@@ -1,0 +1,125 @@
+.tl-pauses {
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid #39414a;
+  border-radius: 15px;
+  box-shadow: 0 16px 72px #0009;
+  width: min(470px, 94vw);
+  max-width: none;
+  max-height: 90dvh;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+.tl-pauses::backdrop {
+  background: #080b10bd;
+}
+.tl-pauses-body {
+  padding: 17px 22px 19px;
+}
+.tl-pauses-title,
+.tl-pauses-summary,
+.tl-pauses-end,
+.tl-pause-row,
+.tl-pause-row label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tl-pauses-title > svg,
+.tl-pauses-summary button,
+.tl-pauses-end span,
+.tl-pauses-options b {
+  color: var(--accent);
+}
+.tl-pauses-title .icon {
+  margin-left: auto;
+}
+.tl-pauses p {
+  color: #a5afbb;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 9px 0 17px;
+  word-break: keep-all;
+}
+.tl-pauses-options {
+  display: grid;
+  gap: 13px;
+  padding: 15px;
+  border-radius: 9px;
+  background: #12161b;
+}
+.tl-pauses-options label {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) 51px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.tl-pauses-options b {
+  font-weight: 550;
+  text-align: right;
+}
+.tl-pauses input {
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.tl-pauses-options input {
+  width: 100%;
+}
+.tl-pauses-summary {
+  margin: 21px 0 9px;
+  font-weight: 600;
+  font-size: 13px;
+  justify-content: space-between;
+}
+.tl-pauses-list {
+  max-height: min(29dvh, 270px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.tl-pauses-list p {
+  text-align: center;
+  max-width: 260px;
+  margin: 22px auto;
+}
+.tl-pause-row {
+  border-top: 1px solid var(--line);
+  height: 42px;
+  padding: 0 3px;
+}
+.tl-pause-row label {
+  cursor: pointer;
+  flex: 1;
+  font-size: 13px;
+}
+.tl-pause-row small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+.tl-pause-row input:not(:checked) ~ span {
+  color: var(--muted);
+}
+.tl-more-pauses {
+  width: 100%;
+  height: 38px;
+  color: var(--muted);
+}
+.tl-pauses-end {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  gap: 20px;
+}
+.tl-pauses-end span {
+  margin-right: auto;
+  font-weight: 650;
+}
+@media (max-width: 400px) {
+  .tl-pauses-body {
+    padding: 14px;
+  }
+  .tl-pause-row label {
+    font-size: 12px;
+  }
+}

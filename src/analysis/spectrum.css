@@ -1,0 +1,175 @@
+.spectrum {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 0 19px;
+  min-width: 0;
+}
+.spectrum.enlarged {
+  position: fixed;
+  inset: 20px;
+  z-index: 30;
+  box-shadow: 0 0 0 40px #08090bc9;
+}
+.spectrum-head,
+.bands,
+.source,
+.bands span,
+.chart-types,
+.chart-types button,
+.level-meter > div {
+  display: flex;
+  align-items: center;
+}
+.spectrum-head {
+  height: 58px;
+  gap: 12px;
+}
+.source {
+  color: var(--muted);
+  font-size: 12px;
+  gap: 6px;
+}
+.source i,
+.bands i {
+  display: inline-block;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+}
+.source i {
+  width: 6px;
+  height: 6px;
+}
+.chart-types {
+  margin-left: auto;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #111418;
+}
+.chart-types button {
+  height: 24px;
+  width: 32px;
+  border-radius: 5px;
+  justify-content: center;
+  color: var(--muted);
+}
+.chart-types button[aria-pressed='true'] {
+  background: #2b3239;
+  color: var(--accent);
+}
+.chart-area {
+  position: relative;
+  margin: 2px 1px 0 -4px;
+}
+.heat {
+  position: absolute;
+  inset: 10px 10px 22px 40px;
+  font-size: 11px;
+  color: #929aa9;
+}
+.heat > span {
+  position: absolute;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+}
+.heat div {
+  position: absolute;
+  top: calc(100% + 6px);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.heat-key {
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #1f2848, #3f3e8a, #1e97c0, #45e2b7, #f8d46f, #fffaea);
+  width: 160px;
+}
+.chart-area canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  cursor: crosshair;
+}
+.bands {
+  justify-content: center;
+  gap: clamp(15px, 2.4vw, 48px);
+  height: 54px;
+  color: #b0b7c3;
+  font-size: 12px;
+}
+.bands button {
+  gap: 7px;
+}
+.bands button[aria-pressed='true'] {
+  color: white;
+  box-shadow: 0 2px 0 var(--accent);
+}
+.bands:has([aria-pressed='true']) button[aria-pressed='false'] {
+  opacity: 0.55;
+}
+.level-meter > div {
+  gap: 7px;
+  color: #abb3bf;
+  font-size: 13px;
+  font-weight: 500;
+}
+.level-meter b {
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.level-meter b.hot {
+  color: #ff796b;
+}
+.level-meter .led {
+  position: relative;
+  height: 9px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #30ba94, #59edb8 68%, #e6d85b 80%, #fa9457 92%, #ff6156);
+  margin: 11px 0 7px;
+  mask: repeating-linear-gradient(to right, black 0 calc(2% - 2px), transparent calc(2% - 2px) 2%);
+}
+.led span {
+  height: 100%;
+  background: #363d45;
+  position: absolute;
+  right: 0;
+}
+.level-meter .scale {
+  justify-content: space-between;
+  color: #89919f;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .spectrum {
+    padding: 0 12px;
+  }
+  .spectrum-head {
+    gap: 6px;
+    height: 48px;
+  }
+  .source {
+    font-size: 10px;
+  }
+  .bands {
+    font-size: 10px;
+    gap: 12px;
+    height: 41px;
+  }
+  .bands button {
+    gap: 4px;
+  }
+  .bands i {
+    width: 5px;
+    height: 5px;
+  }
+  .chart-types button {
+    width: 26px;
+  }
+}
